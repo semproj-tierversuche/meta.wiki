@@ -23,9 +23,10 @@ sudo groupadd frontend
 sudo mkdir -p /var/www/public/frontend
 sudo chgrp -R frontend /var/www/public/frontend && sudo chmod 2775 /var/www/public/frontend
 ```
-* Create the Apache site configuration file (TBD, will live in this repository) and enable the site
+* Create the Apache site configuration file and .htaccess file (TBD, will live in this repository) and enable the site
 ```
 sudo wget -P /etc/apache2/sites-available "http://example.com/github/web-frontend.conf"
+wget -P /var/www/public/frontend "http://example.com/github/.htaccess"
 sudo a2ensite web-frontend
 ```
 * Restart the web server
