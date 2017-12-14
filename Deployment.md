@@ -33,7 +33,7 @@ sudo a2ensite web-frontend
 ```
 sudo systemctl restart apache2
 ```
-### Installation
+### Installation/Update
 _These steps need to be completed every time updated code is deployed._
 1. **Prepare the source code:** In a directory where Angular is set up and working, switch to the desired branch with git, for example:
 ```
@@ -54,7 +54,7 @@ _These steps need to be completed only when the server is set up for the first t
 
 * Install the Apache 2.4 web server and the `wsgi` module (will be automatically enabled during installation)
 ```
-sudo apt-get install apache2 libapache2-mod-wsgi
+sudo apt-get install apache2 libapache2-mod-wsgi-py3
 ```
 * Create group
 ```
@@ -69,6 +69,7 @@ sudo a2ensite frontend-api
 ```
 cd /var/www
 git clone https://github.com/semproj-tierversuche/middleware.git
+git checkout develop
 ```
 * Create symbolic link and set permissions
 ```
@@ -76,4 +77,14 @@ cd /var/www
 ln -s middleware/frontend frontend-api
 chgrp -R middleware middleware frontend-api
 chmod -R g+w middleware frontend-api
+```
+### Installation/Update
+_These steps need to be completed every time updated code is deployed._
+* Pull updated code
+```
+git pull --ff-only
+```
+* Reload Apache
+```
+sudo systemctl reload apache2
 ```
