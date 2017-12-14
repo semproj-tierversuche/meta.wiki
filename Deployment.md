@@ -47,3 +47,33 @@ ng build --base-href=/frontend/
 ```
 cp -R dist/* /var/www/public/frontend/
 ```
+
+## Web API (`middleware/frontend`)
+### System Setup
+_These steps need to be completed only when the server is set up for the first time._
+
+* Install the Apache 2.4 web server and the `wsgi` module (will be automatically enabled during installation)
+```
+sudo apt-get install apache2 libapache2-mod-wsgi
+```
+* Create group
+```
+sudo groupadd middleware
+```
+* Create the Apache site configuration file and .htaccess file (TBD, will live in this repository) and enable the site
+```
+sudo wget -P /etc/apache2/sites-available "http://example.com/github/frontend-api.conf"
+sudo a2ensite frontend-api
+```
+* Clone the repository
+```
+cd /var/www
+git clone https://github.com/semproj-tierversuche/middleware.git
+```
+* Create symbolic link and set permissions
+```
+cd /var/www
+ln -s middleware/frontend frontend-api
+chgrp -R middleware middleware frontend-api
+chmod -R g+w middleware frontend-api
+```
