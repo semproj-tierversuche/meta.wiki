@@ -23,10 +23,11 @@ sudo groupadd frontend
 sudo mkdir -p /var/www/public/frontend
 sudo chgrp -R frontend /var/www/public/frontend && sudo chmod 2775 /var/www/public/frontend
 ```
-* Create the Apache site configuration file and .htaccess file (TBD, will live in this repository) and enable the site
+* Create the Apache site configuration file and .htaccess file, disable the apache default site and enable the frontend site configuration
 ```
 sudo wget -P /etc/apache2/sites-available "https://raw.githubusercontent.com/semproj-tierversuche/meta/master/apache2-config/frontend.conf"
 sudo wget -P /var/www/public/frontend "https://raw.githubusercontent.com/semproj-tierversuche/meta/master/apache2-config/.htaccess"
+sudo a2dissite 000-default
 sudo a2ensite frontend
 ```
 * Restart the web server
