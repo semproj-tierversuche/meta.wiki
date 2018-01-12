@@ -83,6 +83,7 @@ sudo chmod -R g+w middleware frontend-api
 ```
 ### Installation/Update
 _These steps need to be completed every time updated code is deployed._
+* [Install Dependencies](https://github.com/semproj-tierversuche/middleware/tree/frontend/frontend)
 * Pull updated code
 ```
 cd /var/www/middleware
