@@ -25,8 +25,8 @@ sudo chgrp -R frontend /var/www/public/frontend && sudo chmod 2775 /var/www/publ
 ```
 * Create the Apache site configuration file and .htaccess file (TBD, will live in this repository) and enable the site
 ```
-sudo wget -P /etc/apache2/sites-available "https://github.com/semproj-tierversuche/meta/blob/master/apache2-config/frontend.conf"
-wget -P /var/www/public/frontend "http://example.com/github/.htaccess"
+sudo wget -P /etc/apache2/sites-available "https://raw.githubusercontent.com/semproj-tierversuche/meta/master/apache2-config/frontend.conf"
+wget -P /var/www/public/frontend "https://raw.githubusercontent.com/semproj-tierversuche/meta/master/apache2-config/.htaccess"
 sudo a2ensite frontend
 ```
 * Restart the web server
@@ -62,7 +62,7 @@ sudo groupadd middleware
 ```
 * Create the Apache site configuration file and .htaccess file (TBD, will live in this repository) and enable the site
 ```
-sudo wget -P /etc/apache2/sites-available "https://github.com/semproj-tierversuche/meta/blob/master/apache2-config/frontend-api.conf"
+sudo wget -P /etc/apache2/sites-available "https://raw.githubusercontent.com/semproj-tierversuche/meta/master/apache2-config/frontend-api.conf"
 sudo a2ensite frontend-api
 ```
 * Clone the repository
