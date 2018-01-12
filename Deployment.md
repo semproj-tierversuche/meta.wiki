@@ -53,9 +53,10 @@ cp -R dist/* /var/www/public/frontend/
 ### System Setup
 _These steps need to be completed only when the server is set up for the first time._
 
-* Install the Apache 2.4 web server and the `wsgi` module (will be automatically enabled during installation)
+* Install the Apache 2.4 web server and the `wsgi` module (will be automatically enabled during installation), enable the apache headers module
 ```
 sudo apt-get install apache2 libapache2-mod-wsgi-py3
+sudo a2enmod headers
 ```
 * Create group
 ```
@@ -69,21 +70,23 @@ sudo a2ensite frontend-api
 * Clone the repository
 ```
 cd /var/www
-git clone https://github.com/semproj-tierversuche/middleware.git
-git checkout develop
+sudo git clone https://github.com/semproj-tierversuche/middleware.git
+cd middleware
+sudo git checkout develop
 ```
 * Create symbolic link and set permissions
 ```
 cd /var/www
-ln -s middleware/frontend frontend-api
-chgrp -R middleware middleware frontend-api
-chmod -R g+w middleware frontend-api
+sudo ln -s middleware/frontend frontend-api
+sudo chgrp -R middleware middleware frontend-api
+sudo chmod -R g+w middleware frontend-api
 ```
 ### Installation/Update
 _These steps need to be completed every time updated code is deployed._
 * Pull updated code
 ```
-git pull --ff-only
+cd /var/www/middleware
+sudo git pull --ff-only
 ```
 * Reload Apache
 ```
